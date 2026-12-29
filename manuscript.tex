@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}\definecolor{ink}{HTML}{144F58}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\textsc{Binary equilibrium processes}\hfill Research draft \enspace / \enspace V2\qquad}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Prob}{\mathbb P}
+\allowdisplaybreaks
+\title{A binary equilibrium process of predictive rank five\\that requires six Markov states}
+\author{AI-assisted research draft, version 2}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a stationary six-state continuous-time Markov chain with
+rational rates, detailed balance and two deterministic labels. Its prediction
+dimensions are three and two, yet no five-state continuous-time Markov
+chain with stationary dynamics and deterministic readout, even an irreversible one, reproduces its observed law. This gives a negative answer to
+the compression question in Appendix M.1 of Petkov's Hexagon preprint
+2611.00658v1. The obstruction is geometric. Positivity in both directions
+across a label boundary forces a triangular section of a hypothetical
+realization cone to have two high vertices. Invariance under two distinct
+decay rates forces its third vertex outside an allowed half-plane.
+All two-time distributions admit a five-state equilibrium realization.
+At any fixed positive sampling interval, a vector of seventeen probabilities
+involving at most three times has positive distance from the corresponding
+vectors of all stationary continuous-time models with deterministic labels and at most five states. The same conclusion holds
+for independent exponential sampling. For each spacing of at least two time units, a reversible five-state discrete-time chain reproduces the entire sampled law.
+\end{abstract}
+
+\section{Question and setting}
+An ion channel can occupy several conformations that give the same recorded
+current. How many microscopic states are indispensable to reproduce an
+ideal stationary binary record? Aggregated Markov processes and equivalence
+of their presentations have been studied extensively
+\cite{fredkin,kienker,larget}. Invariant cones are classical in realization
+theory \cite{heller}. The gap between linear dimension and positive
+realization order is well established for transfer functions \cite{bf}.
+The problem here imposes simultaneous constraints from continuous time,
+a fixed partition into two labels, stationarity, and an equilibrium
+presentation of the target process. We minimize over competitors that need
+not obey detailed balance.
+
+Both labels are active. We allow reducible competitors, zero stationary
+masses and one-way jumps. Competitors use the same sampling scheme
+and time unit. We count states, regardless of their transition graph.
+Let $Q$ be a finite row generator, $\pi$ its stationary probability column,
+and $E$ the diagonal mask of the states with label $A$. The other mask is
+$I-E$. We assume time homogeneity and instantaneous deterministic labels.
+The observed cylinders are
+\begin{equation}
+ \pi^\tr E_{a_0}e^{t_1Q}E_{a_1}\cdots e^{t_kQ}E_{a_k}\one .
+ \label{cyl}
+\end{equation}
+Equilibrium means ordinary detailed balance
+$\pi_iQ_{ij}=\pi_jQ_{ji}$. The prediction space $V$ is the smallest
+real space containing $\one$ and invariant under $Q$ and $E$. It equals
+the span of conditional future cylinders by the power series for the
+semigroup and differentiation at zero. At equilibrium, conditioning on
+the microscopic midpoint makes reflected past and future probabilities
+a Gram pairing in $L^2(\pi)$. Thus the dimension of this space for an
+irreducible equilibrium presentation is the reflected rank. In any
+presentation the same pairing factors through the microscopic states.
+
+Petkov \cite[Theorem 3.2 and Appendix M]{petkov} proved equilibrium
+compression for label dimensions $(2,2)$ and asked whether it persists
+for $(3,2)$. The example in that appendix admits compression outside the
+original feature hull. We need an obstruction that allows arbitrary new
+coordinates.
+
+\begin{theorem}\label{main}
+There is a binary observation of an irreducible six-state equilibrium
+chain with rational rates and label dimensions $(3,2)$ whose minimum
+number of states among all stationary finite continuous-time Markov
+realizations of \eqref{cyl} is six.
+\end{theorem}
+
+\begin{theorem}\label{finite}
+For this process, five states are necessary and sufficient to match
+all two-time distributions. At any fixed interval $\Delta>0$, the
+seventeen probabilities in \eqref{data} have positive Euclidean distance
+from the corresponding vectors of all continuous-time models with at
+most five states. This also holds for independent unit exponential
+intervals averaged over the sampling times.
+\end{theorem}
+
+\section{A rational construction}
+Take four $A$ states followed by two $B$ states. On the former let
+\[
+ p=(6/25,6/25,40/77,1/1925)^\tr,\quad
+ X=(1,-1,0,0)^\tr,\quad Y=(1,1,-1,76)^\tr.
+\]
+Under $p$, the vectors $\one,X,Y$ are orthogonal with squared norms
+$1,12/25,4$. Let $L$ be a four-state star with hub 3, rates
+$L_{13}=L_{23}=1,\ L_{43}=152/77$, reverse rates fixed by detailed
+balance for $p$, and zero row sums. Directly, $LX=-X$ and $LY=-2Y$.
+With $P=\dd(p)$ and $W=P\oplus I_2$, set
+\begin{align*}
+ F&=[\one+2X+Y,\ \one-\tfrac74X+Y],&
+ D&=\dd(-157/25,-763/200),\\
+ M&=\begin{pmatrix} L-I_4&F\\ F^\tr P&D\end{pmatrix},&
+ v&=(13/4,19/4,2,79,1,2)^\tr .
+\end{align*}
+The columns of $F$ are nonnegative. The matrix $WM$ is symmetric,
+$Mv=0$, and the graph of positive off-diagonals is connected. Hence
+\[
+ Q=\dd(v)^{-1}M\dd(v),\qquad
+ \pi_i=W_{ii}v_i^2/N,\qquad N=v^\tr Wv=1827/100
+\]
+give the required reversible chain. For direct replication the rate matrix is
+{\small\[
+Q=\begin{pmatrix}
+-2&0&8/13&0&16/13&2/13\\
+0&-2&8/19&0&0&30/19\\
+3003/4000&4389/4000&-1483/770&1501/19250&0&0\\
+0&0&304/6083&-229/77&77/79&154/79\\
+78/25&0&0&79/25&-157/25&0\\
+39/400&171/80&0&79/50&0&-763/200
+\end{pmatrix}.
+\]} The auxiliary weight $p$ is distinct
+from the physical stationary law.
+
+Let $U$ have columns $\one_A,X,Y$ extended by zero and the two $B$
+coordinate vectors. Write $G=U^\tr WU=\dd(1,12/25,4,1,1)$,
+$h=(3,-3/4,1,1,2)^\tr$ and $E_0=I_3\oplus0_2$. Then $Uh=v$,
+$EU=UE_0$ and $MU=UB$, where
+\[
+ B=\begin{pmatrix}
+ -1&0&0&1&1\\0&-2&0&2&-7/4\\0&0&-3&1&1\\
+ 1&24/25&4&-157/25&0\\1&-21/25&4&0&-763/200
+ \end{pmatrix}.
+\]
+For $f=E_0h$, exact elimination gives
+\begin{equation}
+ \det[h,f,Bf,B^2f,B^3f]=299777777/320000\ne0 .
+ \label{cyclic}
+\end{equation}
+Indeed $A_0=\dd(v)^{-1}U$ takes $h$ to $\one$, intertwines
+both operators and satisfies $A_0^\tr\dd(\pi)A_0=G/N$. Its range contains
+$V$ by invariance. Equation~\eqref{cyclic} gives the reverse inclusion
+by applying the five words to $\one$, so the label dimensions are $(3,2)$.
+Orthonormalization yields $w=G^{1/2}h/\sqrt N$ and
+\begin{equation}
+ R=G^{1/2}BG^{-1/2}=\begin{pmatrix}T&C\\ C^\tr&D\end{pmatrix},
+ \quad T=\dd(-1,-2,-3),\quad C=\begin{pmatrix}1&1\\r&-s\\b&b\end{pmatrix},
+ \label{red}
+\end{equation}
+where $r=2\sqrt{12/25}$, $s=(7/4)\sqrt{12/25}$ and $b=2$.
+We have $r>s>0$, $S=rs=42/25$, and $D_{11}<D_{22}$.
+Formula \eqref{cyl} now holds with $R,E_0,w,w^\tr$ in place of
+$Q,E,\one,\pi^\tr$. Here $R$ is a linear representation, with signs
+that need not be those of a generator.
+
+\section{Why all five-state competitors reduce to cones}
+Write $d=E_0w$ and $Z=[w,d,Rd,R^2d,R^3d]$. Products of $R,E_0$
+between $w^\tr$ and $w$ are fixed by the observed law, by differentiating
+\eqref{cyl}, summing over labels and taking limits at zero. For any
+competitor form $Z'$ by the same column words on $\one$ and $L'$ by
+the reversed words acting from the stationary row. Symmetry of the
+target representation gives
+\[
+ L'Z'=Z^\tr Z,\quad L'Q'Z'=Z^\tr RZ,\quad L'E'Z'=Z^\tr E_0 Z.
+\]
+By \eqref{cyclic}, fewer than five states are impossible. For exactly five
+states $J=Z(Z')^{-1}$ satisfies $JQ'=RJ$ and $JE'=E_0J$. After a
+permutation $J=J_A\oplus J_B$ with block sizes three and two. No symmetry
+is imposed on $Q'$ or orthogonality on $J$. In detail, the rows are
+$\pi'^\tr$ and $\pi'^\tr E'(Q')^i$ for $0\le i\le3$, without a
+transpose of a future vector. The first identity gives $L'=Z^\tr J$,
+so we may cancel $Z^\tr$ and $Z'$ in the other two.
+The intertwiner also satisfies $J\one=w$ and $\pi'^\tr=w^\tr J$.
+
+\paragraph{Relation to the equilibrium test.}
+In the detailed-balance subclass a five-state competitor must have positive
+stationary masses, since the support of a stationary law is closed and
+fewer states are impossible. Reversibility would give
+$L'=(Z')^\tr\dd(\pi')$, hence $J^\tr J=\dd(\pi')$.
+Thus $O=J\dd(\pi')^{-1/2}$ is block orthogonal,
+$O^\tr w=\sqrt{\pi'}$ and $O^\tr RO$ has nonnegative off-diagonals.
+Conversely, for any such rotation with $u=O^\tr w\ge0$, a zero
+coordinate would force all couplings there to the positive support to
+vanish by the null equation. The support would be invariant under both
+operators, contradicting cyclicity. With $u>0$ diagonal similarity gives
+a generator and masses $u_i^2$. A disconnected graph would contradict
+the simple null eigenvalue. This recovers the test in
+\cite[Appendix M.5, Theorem M.3]{petkov}. We allow arbitrary
+invertible blocks in the necessary conditions below. In particular, this
+argument never restricts the new features to the original hull.
+
+The closed simplicial cones $K_A=J_A\R_+^3$ and $K_B=J_B\R_+^2$ satisfy
+\begin{equation}
+ e^{\tau T}K_A\subset K_A,\quad e^{\tau D}K_B\subset K_B,\quad
+ CK_B\subset K_A,\quad C^\tr K_A\subset K_B
+ \qquad(\tau\ge0).
+ \label{incl}
+\end{equation}
+Indeed, each diagonal block of $Q'$ has a nonnegative exponential
+by a scalar diagonal shift. The off-block matrices are entrywise
+nonnegative. Taking transposes shows that \eqref{incl} also holds for
+the dual cones $K_A^*,K_B^*$ simultaneously, since $R$ is symmetric.
+We use the nonnegative-pairing convention for duals.
+
+\begin{lemma}\label{cone}
+For blocks of the form \eqref{red}, with diagonal $D$ satisfying
+$D_{11}<D_{22}$, no such cones exist if $r>s>0$, $b>1$ and
+$S(3-b^{-2})>4$, where $S=rs$.
+\end{lemma}
+\begin{proof}
+The limiting projection $\lim_{\tau\to\infty}e^\tau e^{\tau T}$ maps
+$K_A$ into itself. Full dimension and pointedness imply that, after
+simultaneous sign reversal if needed, $e_1\in K_A\cap K_A^*$.
+Thus $(1,1)^\tr\in K_B\cap K_B^*$. Applying the slow projection of
+$D$ gives $(0,1)^\tr$ in both as well. The cone $K_B$ contains these
+two vectors and lies in $y\ge0,\ x+y\ge0$. Consequently its boundary
+rays can be taken as $(1,t),(-u,1)$ and the dual rays as
+$(1,u),(-t,1)$, with $0\le t,u\le1$.
+If $u=1$, the vectors $C(-1,1)^\tr$ and $C(1,1)^\tr$ belong to
+$K_A$ and $K_A^*$ respectively, but have inner product
+$-(r+s)(r-s)<0$. Duality excludes $t=1$ as well.
+
+Define
+\[
+ a(v)=\frac{r-sv}{1+v},\qquad c(v)=\frac{s+rv}{1-v},\qquad
+ a(v)c(v)=S+\frac{(r^2-s^2)v}{1-v^2}\ge S .
+\]
+The section $\mathcal P=\{(x,y):(1,x,y)^\tr\in K_A\}$ contains the
+origin, $(a(t),b)$ and $(-c(u),b)$. With $\alpha=a(u)$ and
+$\gamma=c(t)$, the dual rays enforce
+\begin{equation}
+ 1+\alpha x+by\ge0,\qquad 1-\gamma x+by\ge0
+ \label{half}
+\end{equation}
+throughout the section. It is invariant under
+$(x,y)\mapsto(e^{-\tau}x,e^{-2\tau}y)$.
+
+A generating ray $(0,\xi,\eta)^\tr$ with zero first coordinate would
+give $(0,\xi,0)^\tr$ in $K_A$ by the limit of $e^{2\tau}e^{\tau T}$
+on that ray. The dual rays mapped by $C$ give $\alpha\xi\ge0$ and
+$-\gamma\xi\ge0$, hence $\xi=0$. On the original nonzero
+ray this leaves $b\eta\ge0$, so $\eta>0$. At most one such independent ray exists. Its presence would make
+the section a segment plus the upward vertical ray. Write the horizontal
+extrema as $-m,n$. Then $m\ge c(u)$ and $n\ge a(t)$, hence
+$\alpha m,\gamma n\ge S$. By \eqref{half} both endpoints have height
+at least $(S-1)/b>0$, excluding the origin. This handles all unbounded
+sections.
+
+The section is therefore a triangle. Its left and right vertices
+$(-m,h_1),(n,h_2)$ have the same bounds
+$\alpha m,\gamma n\ge S$ and $h_1,h_2\ge(S-1)/b$.
+The third vertex $(x_0,-z)$ satisfies $z\ge0$ since the section
+contains the origin. This includes the boundary case $z=0$,
+when the third vertex must itself be the origin.
+The two inequalities \eqref{half} imply $z\le1/b$ (use the first if
+$x_0\le0$, the second otherwise). They also force $-m<x_0<n$,
+since every point at a horizontal extreme has strictly positive height.
+Some upper vertex reaches height $b$ or more. If necessary reflect
+$x\mapsto-x$ and interchange $(m,h_1,\alpha)$ with $(n,h_2,\gamma)$.
+All bounds used below persist, so take $h_1\ge b$.
+
+For $0<q<1$, the section contains the images under
+$(x,y)\mapsto(qx,q^2y)$. The right vertex lies above the line
+through the left and lower vertices, since the latter line has
+negative slope and negative or zero height at $x_0$. The other
+edge has the analogous property. In particular the two inequalities
+\[
+ (m+x_0)(y-h_1)+(h_1+z)(x+m)\ge0,\qquad
+ (n-x_0)(y-h_2)+(h_2+z)(n-x)\ge0
+\]
+hold throughout. Insert the contracted left and right vertices respectively
+and divide by $1-q>0$ to obtain
+\begin{align}
+ mz&\ge h_1[qm+(1+q)x_0],&
+ nz&\ge h_2[qn-(1+q)x_0].\label{edges}
+\end{align}
+Sending $q$ up to one, the first bound gives
+$x_0\le-m(1-b^{-2})/2<0$ since $z/h_1\le b^{-2}$.
+The second now implies $z\ge h_2$. From \eqref{half} we obtain
+\[
+ 0\le1+\alpha x_0-bz\le 2-\tfrac12 S(3-b^{-2})<0 .
+\]
+\end{proof}
+For the stated rational example the last upper bound is $-31/100$.
+Even without taking a limit, $q=7/8$ gives
+$x_0\le-m/3$, $z\ge(7/8)h_2$ and
+$1+\alpha x_0-bz\le1-S/3-(7/8)(S-1)=-31/200$.
+This proves Theorem~\ref{main}. The margin belongs to a particular
+coordinate inequality and has no interpretation as an error tolerance
+for empirical probabilities.
+
+\paragraph{Two controls for the scope of the obstruction.}
+In Petkov's six-state example \cite[Appendices M.2--M.3]{petkov},
+a coordinate of the transformed features is $1493/1200>1$.
+Our exact check reconstructs the given rotation from its Cayley parameters,
+finds minimum off-diagonal $2756/2827645>0$ in the symmetric matrix and
+verifies the mask, generator and stationary pairing identities.
+A restriction to the old square would reject this valid compression.
+For our example the cone contradiction excludes every feasible rotation,
+so the continuous penalty in Appendix M.5 has a positive minimum by
+compactness. Neither bound above quantifies that minimum.
+
+The strict inequality $r>s$ matters. In \eqref{red} set $r=s=4/3$,
+$b=2$ and $D=\dd(-55/9,-71/18)$. Then $S(3-b^{-2})=44/9>4$,
+but the unnormalized null vector is $v_*=(3,-2/3,2,1,2)^\tr$.
+The determinant with columns $v_*,E_0v_*,\ldots,R^3E_0v_*$
+is $100274/81$. Reverse the sign of the second $A$ basis vector
+and use $(1,1)^\tr/\sqrt2,(-1,1)^\tr/\sqrt2$ for $B$.
+The new cross columns are $(\sqrt2,0,2\sqrt2)^\tr$ and
+$(0,4\sqrt2/3,0)^\tr$, the within-$B$ coupling is
+$(D_{22}-D_{11})/2>0$ and all null coordinates are positive.
+This gives a five-state equilibrium realization. Here the endpoint
+pairing used to exclude $t=1$ or $u=1$ vanishes.
+For a six-state input split any state into two copies with the same
+label and external exit rates, divide all incoming rates and its mass
+equally between them, and put zero rate between copies.
+Balance is preserved edge by edge. Aggregating the copies recovers
+the original chain, and all generated functions are constant on the
+pair, preserving the profile.
+
+\section{Two versus three observation times}
+\subsection{All pairs admit a five-state equilibrium star}
+The null direction of $R$ is $w$, and $R$ is strictly negative on
+$w^\perp$ by irreducibility and reversibility of the original chain.
+By \eqref{cyclic} the four nonzero eigenvalues are distinct and $d$
+has nonzero projection onto every eigenspace, including the null space.
+Otherwise a nonzero eigenvector would be orthogonal to all columns of $Z$.
+
+Use $e=d/\|d\|$ as first basis vector and diagonalize the orthogonal
+compression of $R$ to $e^\perp$. The resulting arrowhead matrix has
+strictly negative leaf diagonal entries because $w\notin e^\perp$.
+Every coupling to the center is nonzero, since a vanishing coupling
+would yield an eigenvector orthogonal to $d$. Choose the leaf signs
+to make all couplings positive. The central coordinate of $w$ is
+$\|d\|>0$ and its other coordinates are positive by the null equation.
+Diagonal similarity by these coordinates gives an irreducible
+five-state equilibrium star. Label only the center $A$. This new
+projection also maps $w$ to $d$ in the original coordinates.
+Consequently both models have the same
+$C(t)=\Prob(A_0,A_t)=d^\tr e^{tR}d$ at all lags, which together with
+$C(0)$ fixes all binary pair distributions.
+
+For the star the triple probability is $C(t)C(s)/C(0)$ at successive gaps
+$t,s$. In the original equilibrium network, letting
+$u_i(t)=\Prob(A_t\mid\text{state }i\text{ at time }0)$, midpoint
+conditioning yields
+\[
+ \Prob(A_0,A_t,A_{2t})-\frac{C(t)^2}{C(0)}
+ =\pi(A)\operatorname{Var}_{\pi(\cdot\mid A)}u_i(t).
+\]
+Thus conditional predictions within label $A$ can leave a measurable
+signature. This comparison alone does not exclude other five-state
+presentations.
+
+\subsection{A finite set of population probabilities}
+Let $P_*=e^{\Delta R}$ for any fixed $\Delta>0$, or $P_*=(I-R)^{-1}$
+for independent rate-one exponential gaps independent of the process.
+In the latter case each propagator is averaged over its own gap.
+Subscripts below are sample indices, including repeated readings.
+Take
+\begin{equation}
+ C_k=\Prob(A_0,A_k)\ (0\le k\le7),\qquad
+ T_{ij}=\Prob(A_0,A_i,A_{i+j})\ (1\le i,j\le3).
+ \label{data}
+\end{equation}
+The two orders $i,j$ and $j,i$ are retained since competitors may be
+irreversible. We make no minimality claim about the number seventeen.
+Define
+\[
+ Z_*=[w,d,P_*d,P_*^2d,P_*^3d],\quad
+ H=Z_*^\tr Z_*,\quad H_P=Z_*^\tr P_*Z_*,\quad H_E=Z_*^\tr E_0 Z_*.
+\]
+Both sampling maps separate the four nonzero generator eigenvalues.
+On $w^\perp$ the last four columns project to a nonsingular diagonal
+matrix times a Vandermonde matrix. Thus $Z_*$ is invertible.
+Index the rows and columns by $\star,0,1,2,3$. All entries are available
+from \eqref{data}, using $T_{i0}=T_{0i}=C_i$.
+\[
+\begin{array}{c|ccc}
+ &H&H_P&H_E\\ \hline
+ (\star,\star)&1&1&C_0\\
+ (\star,i)\ \text{or}\ (i,\star)&C_0&C_0&C_i\\
+ (i,j),\quad i,j\ge0&C_{i+j}&C_{i+j+1}&T_{ij}
+\end{array}
+\]
+For a competitor, take the row factors $\pi'^\tr$ and
+$\pi'^\tr E'(P')^i$ and the column factors $\one$ and
+$(P')^jE'\one$. Their products, with the identity, $P'$, or $E'$
+inserted, give precisely the table. Hence $H$ already requires five
+states using only pair data. In dimension five the same cancellation
+as before intertwines $P',E'$ with $P_*,E_0$ simultaneously.
+
+For exponential gaps $Q'=I-(P')^{-1}$. For fixed gaps the five
+eigenvalues of $P'$ are distinct and positive. Every real generator
+commutes with its exponential and thus preserves each one-dimensional
+real eigenspace of $P'$. Its action there is uniquely fixed by the
+real logarithm divided by $\Delta$. In either case the same
+intertwining holds for generators, contradicting Lemma~\ref{cone}.
+
+To prove positive distance, suppose a sequence of competitors with at
+most five states approaches \eqref{data}. Pass to a subsequence with
+fixed state count and masks, convergent stationary vectors, and convergent
+sampled stochastic matrices. The table identities persist by polynomial continuity. Stationarity
+passes to the sampled limit as well. The limit must
+have five states and a sampled matrix similar to $P_*$, hence invertible.
+In the exponential case inversion is continuous. In the fixed-gap case
+\[
+ \sum_i(-Q'_{ii})=-\Delta^{-1}\log\det P'
+\]
+is bounded along the tail. Each off-diagonal rate is bounded by this
+sum. A further subsequence gives a limiting generator, possibly reducible.
+The stationary equations pass to this limit, and the sampling map
+is continuous there. The limit realizes the target table, which the proof excluded without any
+irreducibility assumption on competitors. This proves Theorem~\ref{finite}.
+
+\begin{corollary}
+Examples exist with all off-diagonal rates strictly positive.
+\end{corollary}
+\begin{proof}
+Replace $Q$ by $Q_\epsilon=Q+\epsilon(\one\pi^\tr-I)$ with
+$\epsilon>0$. This preserves stationarity and detailed balance.
+Every subspace containing $\one$ is invariant under the added operator,
+so the two prediction spaces coincide by addition and subtraction.
+Fix one sampling scheme. Continuity of the observed probabilities
+and positive distance imply the six-state lower bound for all sufficiently
+small $\epsilon$. No numerical perturbation radius is claimed.
+\end{proof}
+
+\section{Changing the model class}
+
+\paragraph{Free discrete transitions.}
+A discrete-time competitor may choose any stochastic matrix, with no
+requirement that it be a generator exponential. In fact for every
+$\Delta\ge2$ the full sampled law has minimum discrete order five.
+To see this, the signs of $\det(B+xI)$ at $1,3/2,2,7,9$
+are $+,-,+,-,+$. Since zero is also a root, the four decay rates
+are all greater than one. Rotate within each label so that the
+unit null vector becomes $u$ with equal positive entries per block.
+The squared entries are $1327/(3\cdot1827)$ and $250/1827$,
+respectively. In this basis the sampled symmetric operator is
+$uu^\tr+F_\Delta$ with
+\[
+ \|F_\Delta\|_2\le e^{-\Delta}\le e^{-2}<250/1827,
+ \qquad e^2>\sum_{k=0}^6 2^k/k!=331/45>1827/250 .
+\]
+Every entry is positive. Conjugating by $\dd(u)$ as before yields a
+stochastic matrix with detailed balance for $u_i^2$. The block rotation
+preserves the masks, so all sampled words agree. The rank of $H$ gives
+minimality. This transition cannot have a real Markov generator
+at the stated spacing, by Theorem~\ref{finite}. Related results on
+sparse sampling of mixing processes and eventually positive systems
+appear in \cite{dhar,alta}.
+
+In contrast, for all sufficiently small positive spacings even unrestricted
+discrete chains of size at most five fail the table. Otherwise take
+$\Delta_j\downarrow0$ with exact matches and transitions $P'_j$.
+By the table each match has five states and the same similarity for
+transition, mask and endpoints. The matrices $(P'_j-I)/\Delta_j$ are
+stationary generators, similar under these same maps to
+$(e^{\Delta_j R}-I)/\Delta_j\to R$. Thus their continuous-time
+probabilities at any fixed lags converge to the target by continuity of
+matrix exponentials in the reduced basis. This contradicts the positive
+distance at, for example, spacing one. We do not locate a transition
+threshold or assert monotonicity in the spacing.
+
+\paragraph{Random readout at distinct times.}
+If each reading uses fresh independent noise conditional on the hidden
+path, write $a_i$ for its probability of $A$ in state $i$.
+As a positive lag tends to zero the two-reading probability tends
+to $\sum_i\pi'_ia_i^2$. Full-law equality forces this to equal the
+one-reading probability $\sum_i\pi'_ia_i$. Thus on stationary
+support $a_i\in\{0,1\}$ and Theorem~\ref{main} still applies.
+This argument uses arbitrarily short lags. We make no corresponding
+finite-table claim for noisy readout, or claim for readout with memory.
+
+\section{Boundary and quantitative checks}
+If either label has prediction dimension one, a finite irreducible
+equilibrium presentation compresses to the predictive rank. Indeed,
+in its symmetric prediction representation diagonalize the other
+block. It is negative definite, since the unique null vector has
+nonzero components in both labels. No block eigenvector can decouple
+from the singleton. Such a vector would be orthogonal to the null
+vector and to every word generated from it by the masks and generator.
+The star argument therefore applies with the original masks preserved.
+For total rank at most four the only other profile is $(2,2)$, covered
+by \cite[Theorem 3.2]{petkov}. Together these results put the first
+possible gap at rank five for binary processes admitting a finite
+irreducible equilibrium presentation. The two main theorems above are
+independent of that external result.
+
+The recovery argument is related to low-order moment methods for
+hidden Markov models \cite{hsu} and to inference under coarse graining
+\cite{wu}. Here a binary instantaneous label cannot have an emission
+matrix of column rank five. Distinct lagged predictions supply the
+necessary columns. The following table reports joint probabilities
+with independent gaps in the second row.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Gaps & Common pair & Original triple & Star triple\\
+\midrule
+Fixed $t=0.29$ & 0.571910 & 0.455829 & 0.450322\\
+Unit exponential & 0.561607 & 0.435849 & 0.434242\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{verify.py} uses rational arithmetic to check the
+construction, \eqref{cyclic}, the scalar margins, and the table recovery.
+For exponential sampling, the physical and reduced representations
+agree exactly on all 510 nonempty binary words up to length eight.
+In this basis $\det H\simeq6.74\cdot10^{-16}$ and
+$\|H\|_\infty\|H^{-1}\|_\infty\simeq4.61\cdot10^7$.
+The script \texttt{compare.py} constructs the star by Jacobi
+diagonalization and uses uniformization at rate 10 with terms through
+order 160. On 401 lags from 0 to 4 at spacing 0.01 the largest pair
+discrepancy was below $2\cdot10^{-15}$. The largest grid triple
+difference was approximately $0.005507$ at $t=0.29$.
+
+The separation result concerns population probabilities. Direct matrix
+inversion can be sensitive to noise. We have no explicit distance to
+the full five-state class, sample complexity estimate, or claim about
+a particular experimental channel. A failure of five-state fitting here
+would not diagnose dissipation. The six-state target is at equilibrium.
+Whether more than six states can be forced at this same profile remains
+a separate question.
+
+\paragraph{Reproduction and status.}
+\texttt{audit\_certificate.py} starts with the printed physical rates,
+uses cofactors and a signed permutation sum, checks both controls,
+and reconstructs both operators from the rational table.
+The scripts check finite identities. The universal quantifiers are
+justified by the analytic arguments above. This AI-assisted draft
+has no independent referee report or formal verification.
+
+\begin{thebibliography}{10}
+\bibitem{fredkin} D.~R. Fredkin and J.~A. Rice,
+\href{https://doi.org/10.2307/3214130}{On aggregated Markov processes},
+J. Appl. Probab. \textbf{23}, 208--214 (1986).
+\bibitem{kienker} P. Kienker,
+\href{https://pubmed.ncbi.nlm.nih.gov/2471201/}{Equivalence of aggregated Markov models of ion-channel gating},
+Proc. R. Soc. Lond. B \textbf{236}, 269--309 (1989).
+\bibitem{larget} B. Larget,
+\href{https://doi.org/10.1239/jap/1032192850}{A canonical representation for aggregated Markov processes},
+J. Appl. Probab. \textbf{35}, 313--324 (1998).
+\bibitem{heller} A. Heller,
+\href{https://doi.org/10.1214/aoms/1177700000}{On stochastic processes derived from Markov chains},
+Ann. Math. Statist. \textbf{36}, 1286--1291 (1965).
+\bibitem{bf} L. Benvenuti and L. Farina,
+\href{https://doi.org/10.1016/S0167-6911(98)00098-X}{An example of how positivity may force realizations of \lq large\rq{} dimension},
+Syst. Control Lett. \textbf{36}, 261--266 (1999).
+\bibitem{petkov} S. Petkov,
+\href{https://hexagonmath.org/pdf/2611.00658v1}{Complete positivity and equilibrium realizations of reversible observations},
+Hexagon 2611.00658v1 (2026), preprint, Theorem 3.2 and Appendix M, pp.~38--42.
+\bibitem{hsu} D. Hsu, S.~M. Kakade and T. Zhang,
+\href{https://arxiv.org/abs/0811.4413}{A spectral algorithm for learning hidden Markov models},
+arXiv:0811.4413.
+\bibitem{wu} B. Wu and C. Jia,
+\href{https://doi.org/10.1103/PhysRevLett.134.087103}{Parameter inference and nonequilibrium identification for Markov networks based on coarse-grained observations},
+Phys. Rev. Lett. \textbf{134}, 087103 (2025).
+\bibitem{dhar} S.~W. Dharmadhikari,
+Functions of finite Markov chains,
+Ann. Math. Statist. \textbf{34}, 1022--1032 (1963), and
+\href{https://doi.org/10.1214/aoms/1177704026}{Sufficient conditions for a stationary process to be a function of a finite Markov chain},
+Ann. Math. Statist. \textbf{34}, 1033--1041 (1963).
+\bibitem{alta} C. Altafini,
+\href{https://doi.org/10.1016/j.automatica.2016.01.072}{Minimal eventually positive realizations of externally positive systems},
+Automatica \textbf{68}, 140--147 (2016).
+\end{thebibliography}
+\end{document}
